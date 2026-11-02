@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a111e">
+  <meta name="description" content="PayPilot AI — an interactive, synthetic payment-intelligence dashboard demo for GitHub Pages. Explore transaction analytics, anomaly alerts, forecasting and a local rules-based copilot.">
+  <meta name="referrer" content="no-referrer">
+  <title>PayPilot AI — Payment Intelligence Demo</title>
+  <link rel="icon" href="./paypilot-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./paypilot.css">
+  <script src="./paypilot.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="PayPilot AI home">
+        <span class="brand-mark" aria-hidden="true"><span>p</span><b>.</b></span>
+        <span class="brand-word">paypilot<span class="brand-ai">AI</span><small>PAYMENT INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-chip"><span class="workspace-icon">P</span><span><strong>Preview Workspace</strong><small>Demo Merchant Account</small></span><span class="workspace-arrows">⌄</span></div>
+      <p class="nav-heading">WORKSPACE</p>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview"><span class="nav-symbol">◫</span>Overview <span class="nav-arrow">↗</span></a>
+        <a class="nav-link" href="#transactions"><span class="nav-symbol">⇄</span>Transactions</a>
+        <a class="nav-link" href="#anomalies"><span class="nav-symbol">◇</span>Anomaly Center <span class="nav-dot"></span></a>
+        <a class="nav-link" href="#forecast"><span class="nav-symbol">⌁</span>Cash Flow Forecast</a>
+        <a class="nav-link" href="#copilot"><span class="nav-symbol">✳</span>AI Copilot <span class="beta-chip">DEMO</span></a>
+      </nav>
+      <p class="nav-heading" style="margin-top:30px">RESOURCES</p>
+      <nav class="nav-links">
+        <a class="nav-link" href="https://github.com/krishnasharma-cloudops/paypilot-ai" target="_blank" rel="noopener noreferrer"><span class="nav-symbol">⌘</span>GitHub Source <span class="nav-arrow">↗</span></a>
+        <a class="nav-link" href="https://krishnasharma-cloudops.github.io/krishnasharma-cloudops/" target="_blank" rel="noopener noreferrer"><span class="nav-symbol">↗</span>Developer Portfolio</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sim-indicator"><span class="pulse-dot"></span>Browser-only demo</div><p>This site uses synthetic transactions. No payment gateway, account, database or AI API is connected.</p><div class="developer">MADE BY <strong>KRISHNA SHARMA</strong></div></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Intelligence Overview</strong></div><div class="topbar-actions"><span class="preview-pill"><span></span> DEMO ENVIRONMENT</span><a href="https://github.com/krishnasharma-cloudops/paypilot-ai" target="_blank" rel="noopener noreferrer" class="source-button">View source ↗</a><div class="avatar" aria-label="Demo profile">KS</div></div></header>
+      <main id="main-content">
+        <section id="overview" class="section section-top">
+          <div class="page-heading"><div><p class="eyebrow"><span class="mini-spark">✦</span> THE INTELLIGENCE LAYER FOR PAYMENTS</p><h1>Make every payment<br><em>make sense.</em></h1><p class="lead">One clear view of how your business is performing—and what deserves attention next.</p></div><div class="heading-right"><span class="sim-badge">● SYNTHETIC DATA</span><p id="demoAsOf">Demo snapshot</p><button id="regenerate" class="refresh-button" type="button"><span aria-hidden="true">↻</span> Generate new sample</button></div></div>
+          <div class="hero-strip"><div class="hero-strip-inner"><div class="tiny-label">PAYPILOT SIGNAL <span class="signal-index">/ 001</span></div><div class="hero-strip-title">Stop reacting. <span>Start anticipating.</span></div><p>Understand revenue patterns, spot unusual activity, and explore simple cash-flow scenarios—without connecting a bank account.</p><a class="hero-link" href="#anomalies">Explore risk signals <span>↗</span></a></div><div class="orbital" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div><div class="orb-center">✳</div><i class="orbit-point one"></i><i class="orbit-point two"></i><i class="orbit-point three"></i></div></div>
+          <div class="section-row"><h2>Payment snapshot <span class="heading-dot">.</span></h2><span class="section-context">Last 30 days · Simulated</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">Captured revenue <span class="metric-icon">↗</span></div><div class="metric-value" id="metricRevenue">—</div><div class="metric-foot"><span class="metric-indicator teal">●</span> Sum of sample successful payments</div></article>
+            <article class="metric-card"><div class="metric-label">Success rate <span class="metric-icon">◉</span></div><div class="metric-value" id="metricSuccess">—</div><div class="metric-foot"><span class="metric-indicator mint">●</span> Share of sample payments captured</div></article>
+            <article class="metric-card"><div class="metric-label">Failed amount <span class="metric-icon">↘</span></div><div class="metric-value" id="metricFailed">—</div><div class="metric-foot"><span class="metric-indicator orange">●</span> Demo transactions marked failed</div></article>
+            <article class="metric-card"><div class="metric-label">Average ticket <span class="metric-icon">◎</span></div><div class="metric-value" id="metricTicket">—</div><div class="metric-foot"><span class="metric-indicator violet">●</span> Captured revenue ÷ captured payments</div></article>
+          </div>
+          <div class="insight-grid">
+            <article class="panel revenue-panel"><div class="panel-header"><div><div class="panel-kicker">PERFORMANCE</div><h3>Revenue activity</h3><p class="muted-text">Captured payments by day in the sample dataset</p></div><div class="chart-legend"><span class="legend-square"></span> Captured revenue</div></div><div class="chart-container"><div class="chart-grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div><svg id="revenueChart" class="chart-svg" viewBox="0 0 750 210" role="img" aria-label="Bar chart showing sample revenue for the last fourteen days" preserveAspectRatio="none"></svg></div><div class="chart-axis"><span>14 DAYS AGO</span><span>7 DAYS AGO</span><span>TODAY</span></div></article>
+            <article class="panel method-panel"><div class="panel-header"><div><div class="panel-kicker">BREAKDOWN</div><h3>Payment methods</h3><p class="muted-text">Share of simulated transactions</p></div></div><div class="donut-wrap"><div class="donut" id="methodDonut"><div class="donut-center"><span>ALL METHODS</span><strong id="methodCount">—</strong><small>transactions</small></div></div></div><div class="method-list" id="methodList"></div></article>
+          </div>
+        </section>
+        <section id="transactions" class="section section-lower"><div class="section-row section-row-wide"><div><p class="eyebrow mini">THE DETAILS</p><h2>Transactions <span class="heading-dot">.</span></h2></div><div class="table-controls"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search merchant</span><input id="searchTransactions" placeholder="Search merchants" type="search"></label><label class="sr-only" for="statusFilter">Filter by status</label><select id="statusFilter" class="status-select"><option value="all">All statuses</option><option value="captured">Captured</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select><button id="exportCsv" type="button" class="light-button">↓ Export CSV</button></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>TRANSACTION ID</th><th>MERCHANT</th><th>METHOD</th><th>AMOUNT</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="transactionRows"></tbody></table></div><div class="table-footer"><span id="transactionCount">Sample transactions</span><span>Generated in your browser · Not actual payment records</span></div></div></section>
+        <section id="anomalies" class="section section-lower"><div class="section-row"><div><p class="eyebrow mini">STAY AHEAD</p><h2>Anomaly center <span class="heading-dot">.</span></h2></div><span class="section-context">Illustrative, rules-based signals</span></div><div class="alert-grid" id="alertList"></div></section>
+        <section id="forecast" class="section section-lower"><div class="section-row"><div><p class="eyebrow mini">LOOK FORWARD</p><h2>Cash-flow outlook <span class="heading-dot">.</span></h2></div><span class="section-context">Illustrative projection — not financial advice</span></div><div class="forecast-grid"><div class="panel forecast-panel"><div class="panel-header"><div><div class="panel-kicker">NEXT 7 DAYS</div><h3>Projected captured revenue</h3><p class="muted-text">Simple trailing-average scenario using synthetic activity</p></div><span class="forecast-pill">ESTIMATE ONLY</span></div><svg id="forecastChart" class="forecast-svg" viewBox="0 0 680 210" role="img" aria-label="Projected revenue line chart for seven days" preserveAspectRatio="none"></svg><div class="chart-axis"><span>DAY 1</span><span>DAY 4</span><span>DAY 7</span></div></div><div class="forecast-side"><div class="forecast-number"><span>ESTIMATED 7-DAY REVENUE</span><strong id="projectedRevenue">—</strong><p>Based on your current demo dataset</p></div><div class="formula-panel"><div class="formula-icon">∑</div><strong>How this works</strong><p>Average captured revenue from the last seven simulated days, with a small deterministic daily variation. This is <b>not</b> a trained ML model or a financial prediction.</p></div></div></div></section>
+        <section id="copilot" class="section section-lower copilot-section"><div class="section-row"><div><p class="eyebrow mini">ASK THE DATA</p><h2>PayPilot Copilot <span class="heading-dot">.</span></h2></div><span class="section-context">Local rules demo · No external AI calls</span></div><div class="panel copilot-panel"><div class="chat-top"><div class="chat-star">✳</div><div><strong>Payment intelligence assistant</strong><p>Try asking about revenue, failures, UPI or forecast</p></div><span class="chat-mode">SIMULATED ASSISTANT</span></div><div id="chatHistory" class="chat-history" role="log" aria-live="polite"><div class="chat-message assistant"><span class="bubble-tag">PAYPILOT</span><p>Hi! I can explain the synthetic payment dashboard using simple built-in rules. What would you like to explore?</p></div></div><div class="prompt-chips"><button type="button" data-question="How is revenue doing?">↗ Revenue summary</button><button type="button" data-question="Show failed payments">◇ Failed payments</button><button type="button" data-question="What is the forecast?">⌁ Cash-flow outlook</button></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Ask a question</label><input id="chatInput" maxlength="220" placeholder="Ask about your demo payments..." required autocomplete="off"><button type="submit">Send ↗</button></form></div></section>
+        <footer class="site-footer"><div><strong>paypilot<span>AI</span></strong> <span class="footer-divider">/</span> Interactive project showcase</div><div>Static GitHub Pages demo · Synthetic data only · <a href="https://github.com/krishnasharma-cloudops/paypilot-ai" target="_blank" rel="noopener noreferrer">View project source ↗</a></div></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
